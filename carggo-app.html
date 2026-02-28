@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CARGGO — Frete Inteligente para o Agro</title>
+
+<!-- NAVIGATION: Click bottom tabs or use buttons to navigate between screens. 
+     The app simulates mobile navigation within a phone frame.
+     Two profiles: MOTORISTA and EMBARCADOR with separate tab bars. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — CARGGO
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* Primary Palette */
+  --primary-900: #041226;
+  --primary-800: #0A1E3D;
+  --primary-700: #0F2D5E;
+  --primary-600: #153D7A;
+  --primary-500: #1A4D9B;
+  --primary: #1E5BB8;
+  --primary-400: #3B7AD4;
+  --primary-300: #6A9DE6;
+  --primary-200: #A3C4F3;
+  --primary-100: #D6E6FA;
+  --primary-50: #EBF3FD;
+
+  /* Accent — Green (Agro) */
+  --green-700: #15803D;
+  --green-600: #16A34A;
+  --green: #22C55E;
+  --green-400: #4ADE80;
+  --green-300: #86EFAC;
+  --green-100: #DCFCE7;
+  --green-50: #F0FDF4;
+
+  /* Accent — Amber */
+  --amber-700: #B45309;
+  --amber-600: #D97706;
+  --amber: #F59E0B;
+  --amber-400: #FBBF24;
+  --amber-300: #FCD34D;
+  --amber-100: #FEF3C7;
+  --amber-50: #FFFBEB;
+
+  /* Neutrals */
+  --gray-950: #0A0E14;
+  --gray-900: #111827;
+  --gray-800: #1F2937;
+  --gray-700: #374151;
+  --gray-600: #4B5563;
+  --gray-500: #6B7280;
+  --gray-400: #9CA3AF;
+  --gray-300: #D1D5DB;
+  --gray-200: #E5E7EB;
+  --gray-100: #F3F4F6;
+  --gray-50: #F9FAFB;
+  --white: #FFFFFF;
+
+  /* Semantic */
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --info: #3B82F6;
+
+  /* Surfaces */
+  --bg-app: #F0F2F5;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-overlay: rgba(10, 18, 38, 0.6);
+
+  /* Typography */
+  --font-main: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 50px rgba(0,0,0,0.15);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font-main);
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: var(--gray-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Phone Frame */
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  background: var(--bg-app);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 0 8px #1a1a2e, 0 0 0 10px #333, var(--shadow-xl);
+}
+
+/* Screen container */
+.screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-app);
+  animation: screenFadeIn 0.3s ease;
+}
+.screen.active { display: flex; }
+
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Status bar mock */
+.status-bar {
+  height: 54px;
+  padding: 14px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+  z-index: 10;
+}
+.status-bar.dark { color: white; }
+.status-bar.light { color: var(--gray-900); }
+.status-bar-icons { display: flex; gap: 6px; font-size: 12px; }
+
+/* Scrollable content */
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-content::-webkit-scrollbar { display: none; }
+
+/* ═══════════════════════════════════════════
+   BOTTOM TAB BAR
+   ═══════════════════════════════════════════ */
+
+.tab-bar {
+  height: 82px;
+  background: var(--white);
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 8px;
+  padding-bottom: 28px;
+  flex-shrink: 0;
+}
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--gray-400);
+  font-size: 10px;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: none;
+  background: none;
+  font-family: var(--font-main);
+}
+.tab-item.active { color: var(--primary); }
+.tab-item i { font-size: 22px; }
+.tab-item.active i { 
+  color: var(--primary);
+  filter: drop-shadow(0 2px 4px rgba(30,91,184,0.3));
+}
+
+/* ═══════════════════════════════════════════
+   COMPONENTS
+   ═══════════════════════════════════════════ */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-700) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(30,91,184,0.35);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(30,91,184,0.45); }
+.btn-green {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-700) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(34,197,94,0.35);
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--primary-200);
+  color: var(--primary);
+}
+.btn-ghost {
+  background: var(--primary-50);
+  color: var(--primary);
+}
+.btn-sm { padding: 8px 16px; font-size: 13px; border-radius: var(--radius-sm); }
+.btn-lg { padding: 16px 32px; font-size: 16px; border-radius: var(--radius-lg); }
+.btn-block { width: 100%; }
+.btn-amber {
+  background: linear-gradient(135deg, var(--amber) 0%, var(--amber-700) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(245,158,11,0.35);
+}
+.btn-danger {
+  background: linear-gradient(135deg, var(--error), #DC2626);
+  color: white;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card-elevated {
+  box-shadow: var(--shadow-md);
+}
+
+/* Status Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pill-green { background: var(--green-100); color: var(--green-700); }
+.pill-amber { background: var(--amber-100); color: var(--amber-700); }
+.pill-blue { background: var(--primary-100); color: var(--primary-700); }
+.pill-red { background: #FEE2E2; color: #B91C1C; }
+.pill-gray { background: var(--gray-100); color: var(--gray-600); }
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; }
+.pill-green .pill-dot { background: var(--green); }
+.pill-amber .pill-dot { background: var(--amber); }
+.pill-blue .pill-dot { background: var(--primary); }
+.pill-red .pill-dot { background: var(--error); }
+
+/* Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid var(--gray-200);
+  background: white;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.chip.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Input fields */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.input-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+.input-field {
+  padding: 14px 16px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-family: var(--font-main);
+  background: var(--white);
+  color: var(--gray-900);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.input-field:focus { border-color: var(--primary); }
+.input-with-icon {
+  position: relative;
+}
+.input-with-icon i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-400);
+}
+.input-with-icon .input-field { padding-left: 42px; }
+
+/* Avatar */
+.avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-200), var(--primary-400));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Star rating */
+.stars { color: var(--amber); font-size: 13px; }
+
+/* Section header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gray-900);
+}
+.section-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 1 — SPLASH
+   ═══════════════════════════════════════════ */
+
+.splash-screen {
+  background: linear-gradient(160deg, var(--primary-900) 0%, var(--primary-800) 30%, #0D2847 60%, var(--primary-900) 100%);
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.splash-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(34,197,94,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(245,158,11,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(30,91,184,0.05) 0%, transparent 70%);
+}
+.splash-content {
+  text-align: center;
+  z-index: 2;
+  animation: splashIn 1s ease-out;
+}
+@keyframes splashIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.splash-logo {
+  width: 88px; height: 88px;
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-700) 100%);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 12px 40px rgba(34,197,94,0.3);
+}
+.splash-logo i { font-size: 40px; color: white; }
+.splash-name {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+.splash-name span { color: var(--green-400); }
+.splash-tagline {
+  font-size: 16px;
+  color: var(--primary-300);
+  font-weight: 500;
+  margin-bottom: 48px;
+}
+.splash-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+.splash-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+}
+.splash-dot.active { background: var(--green-400); width: 24px; border-radius: 4px; }
+.splash-bottom {
+  position: absolute;
+  bottom: 60px;
+  left: 0; right: 0;
+  padding: 0 32px;
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 2 — PROFILE CHOICE
+   ═══════════════════════════════════════════ */
+
+.profile-choice {
+  background: var(--white);
+}
+.profile-header {
+  padding: 20px 24px 0;
+  text-align: center;
+}
+.profile-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: 8px;
+}
+.profile-header p {
+  font-size: 15px;
+  color: var(--gray-500);
+  line-height: 1.5;
+}
+.profile-cards {
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.profile-card {
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.profile-card:hover, .profile-card:active {
+  border-color: var(--primary);
+  background: var(--primary-50);
+}
+.profile-card-icon {
+  width: 56px; height: 56px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+.profile-card:first-child .profile-card-icon {
+  background: linear-gradient(135deg, var(--primary-100), var(--primary-200));
+  color: var(--primary);
+}
+.profile-card:last-child .profile-card-icon {
+  background: linear-gradient(135deg, var(--green-100), var(--green-300));
+  color: var(--green-700);
+}
+.profile-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.profile-card p {
+  font-size: 14px;
+  color: var(--gray-500);
+  line-height: 1.5;
+}
+.profile-card .arrow {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-300);
+  font-size: 20px;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 3 — LOGIN
+   ═══════════════════════════════════════════ */
+
+.login-screen { background: var(--white); }
+.login-top {
+  padding: 10px 24px 32px;
+  background: linear-gradient(160deg, var(--primary-900), var(--primary-800));
+  border-radius: 0 0 32px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.login-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(34,197,94,0.1) 0%, transparent 60%);
+}
+.login-top h1 { color: white; font-size: 28px; font-weight: 800; margin-bottom: 4px; position: relative; }
+.login-top p { color: var(--primary-300); font-size: 14px; position: relative; }
+.login-form {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gray-400);
+  font-size: 13px;
+  margin: 8px 0;
+}
+.login-divider::before, .login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gray-200);
+}
+.social-btns {
+  display: flex;
+  gap: 12px;
+}
+.social-btn {
+  flex: 1;
+  padding: 14px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  background: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-700);
+  transition: all 0.2s;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 4 — HOME MOTORISTA
+   ═══════════════════════════════════════════ */
+
+.home-header {
+  background: linear-gradient(160deg, var(--primary-900) 0%, var(--primary-800) 100%);
+  padding: 0 20px 20px;
+  flex-shrink: 0;
+  position: relative;
+}
+.home-header::after {
+  content: '';
+  position: absolute;
+  bottom: -20px; left: 0; right: 0;
+  height: 20px;
+  background: var(--bg-app);
+  border-radius: 20px 20px 0 0;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.header-greeting h2 {
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+}
+.header-greeting p {
+  color: var(--primary-300);
+  font-size: 13px;
+}
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+.header-icon-btn {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.header-icon-btn .badge {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 18px; height: 18px;
+  background: var(--error);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--primary-900);
+}
+.status-toggle {
+  display: flex;
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius-full);
+  padding: 4px;
+}
+.status-toggle-item {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  border: none;
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  transition: all 0.3s;
+}
+.status-toggle-item.active {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 4px 12px rgba(34,197,94,0.4);
+}
+
+/* Search bar */
+.search-bar {
+  margin: 0 20px 12px;
+  position: relative;
+}
+.search-bar i {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-400);
+}
+.search-bar input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-family: var(--font-main);
+  background: white;
+  outline: none;
+}
+
+/* Filter chips row */
+.chips-row {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.chips-row::-webkit-scrollbar { display: none; }
+
+/* Frete Card */
+.frete-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  margin: 0 20px 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1.5px solid transparent;
+}
+.frete-card:active { border-color: var(--primary-200); transform: scale(0.99); }
+.frete-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.frete-route {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+}
+.route-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-top: 4px;
+}
+.route-dots .dot-green { width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+.route-dots .line { width: 2px; height: 20px; background: var(--gray-300); }
+.route-dots .dot-red { width: 10px; height: 10px; border-radius: 50%; background: var(--error); border: 2px solid #FCA5A5; }
+.route-info { flex: 1; }
+.route-origin, .route-dest {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-900);
+  line-height: 1.3;
+}
+.route-dest { margin-top: 10px; }
+.frete-value {
+  text-align: right;
+}
+.frete-value .price {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--green-700);
+}
+.frete-value .unit {
+  font-size: 11px;
+  color: var(--gray-500);
+  font-weight: 600;
+}
+.frete-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.frete-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+.frete-meta-item i { font-size: 11px; color: var(--gray-400); }
+.frete-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.frete-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tag-soja { background: #FEF9C3; color: #A16207; }
+.tag-milho { background: #FFEDD5; color: #C2410C; }
+.tag-algodao { background: #F3E8FF; color: #7E22CE; }
+.tag-bateVolta { background: var(--green-100); color: var(--green-700); }
+.tag-pix { background: var(--primary-100); color: var(--primary-700); }
+.tag-adubo { background: #E0E7FF; color: #3730A3; }
+.tag-acucar { background: #FCE7F3; color: #BE185D; }
+.tag-cafe { background: #F5F0EB; color: #78350F; }
+
+/* ═══════════════════════════════════════════
+   SCREEN 5 — DETALHE FRETE
+   ═══════════════════════════════════════════ */
+
+.detail-header {
+  background: linear-gradient(160deg, var(--primary-900), var(--primary-700));
+  padding: 0 20px 24px;
+  position: relative;
+}
+.detail-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-main);
+  margin-bottom: 16px;
+}
+.detail-map-mock {
+  background: linear-gradient(135deg, #1a3a5c 0%, #0d2847 100%);
+  border-radius: var(--radius-lg);
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(rgba(59,130,246,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.1) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.map-route-line {
+  width: 60%;
+  height: 3px;
+  background: var(--green);
+  border-radius: 2px;
+  position: relative;
+  box-shadow: 0 0 12px rgba(34,197,94,0.5);
+}
+.map-route-line::before, .map-route-line::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  top: -5.5px;
+}
+.map-route-line::before {
+  left: -7px;
+  background: var(--green);
+  box-shadow: 0 0 8px rgba(34,197,94,0.6);
+}
+.map-route-line::after {
+  right: -7px;
+  background: var(--error);
+  box-shadow: 0 0 8px rgba(239,68,68,0.6);
+}
+.map-km-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  color: white;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.detail-content {
+  padding: 20px;
+}
+.detail-route-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.detail-section {
+  margin-bottom: 20px;
+}
+.detail-section h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+.detail-info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--gray-700);
+}
+.detail-info-row i {
+  width: 20px;
+  text-align: center;
+  color: var(--gray-400);
+}
+
+.detail-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 16px;
+  background: white;
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+}
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+.timeline-dot-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 24px;
+  flex-shrink: 0;
+}
+.timeline-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: white;
+  flex-shrink: 0;
+}
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--gray-200);
+}
+.timeline-content {
+  padding-bottom: 20px;
+}
+.timeline-content h5 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+.timeline-content p {
+  font-size: 12px;
+  color: var(--gray-500);
+}
+
+/* Detail actions */
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px 28px;
+  background: white;
+  border-top: 1px solid var(--gray-100);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 6 — STATUS MOTORISTA
+   ═══════════════════════════════════════════ */
+
+.driver-status-hero {
+  background: linear-gradient(160deg, var(--primary-900), var(--primary-800));
+  padding: 0 20px 32px;
+  text-align: center;
+  position: relative;
+}
+.driver-big-status {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  position: relative;
+}
+.driver-big-status.livre {
+  background: rgba(34,197,94,0.15);
+  color: var(--green);
+  border: 3px solid var(--green);
+  box-shadow: 0 0 40px rgba(34,197,94,0.2);
+}
+.driver-big-status::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px dashed rgba(34,197,94,0.3);
+  animation: spinSlow 20s linear infinite;
+}
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.driver-status-label {
+  color: var(--green-400);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.driver-status-sub {
+  color: var(--primary-300);
+  font-size: 14px;
+}
+
+.stats-row {
+  display: flex;
+  gap: 12px;
+  padding: 0 20px;
+  margin-top: -20px;
+  margin-bottom: 20px;
+}
+.stat-card {
+  flex: 1;
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.stat-card .stat-number {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--gray-900);
+}
+.stat-card .stat-label {
+  font-size: 11px;
+  color: var(--gray-500);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 7 — CHAT
+   ═══════════════════════════════════════════ */
+
+.chat-header {
+  background: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--gray-100);
+  flex-shrink: 0;
+}
+.chat-messages {
+  flex: 1;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+.msg {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.msg-sent {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+.msg-received {
+  align-self: flex-start;
+  background: white;
+  color: var(--gray-800);
+  border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+.msg-time {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.chat-templates {
+  display: flex;
+  gap: 8px;
+  padding: 8px 20px;
+  overflow-x: auto;
+  border-top: 1px solid var(--gray-100);
+  background: var(--gray-50);
+}
+.chat-templates::-webkit-scrollbar { display: none; }
+.chat-template-btn {
+  padding: 8px 14px;
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: var(--font-main);
+}
+.chat-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px 28px;
+  background: white;
+  border-top: 1px solid var(--gray-100);
+  flex-shrink: 0;
+}
+.chat-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-family: var(--font-main);
+  outline: none;
+}
+.chat-send {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 8 — HOME EMBARCADOR
+   ═══════════════════════════════════════════ */
+
+.emb-summary-cards {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+.emb-summary-card {
+  flex: 1;
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  color: white;
+}
+.emb-summary-card .emb-num { font-size: 28px; font-weight: 800; }
+.emb-summary-card .emb-label { font-size: 11px; font-weight: 600; opacity: 0.9; }
+.emb-s1 { background: linear-gradient(135deg, var(--primary), var(--primary-700)); }
+.emb-s2 { background: linear-gradient(135deg, var(--green), var(--green-700)); }
+.emb-s3 { background: linear-gradient(135deg, var(--amber), var(--amber-700)); }
+
+.emb-frete-item {
+  background: white;
+  margin: 0 20px 10px;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.emb-frete-icon {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.emb-frete-info { flex: 1; }
+.emb-frete-info h4 { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+.emb-frete-info p { font-size: 12px; color: var(--gray-500); }
+
+/* ═══════════════════════════════════════════
+   SCREEN 9 — CRIAR FRETE WIZARD
+   ═══════════════════════════════════════════ */
+
+.wizard-progress {
+  display: flex;
+  gap: 4px;
+  padding: 0 24px;
+  margin: 16px 0;
+}
+.wizard-step {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gray-200);
+}
+.wizard-step.done { background: var(--green); }
+.wizard-step.current { background: var(--primary); }
+.wizard-content {
+  padding: 0 24px;
+  flex: 1;
+  overflow-y: auto;
+}
+.wizard-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+.wizard-sub {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin-bottom: 24px;
+}
+.wizard-footer {
+  padding: 16px 24px 28px;
+  background: white;
+  border-top: 1px solid var(--gray-100);
+  flex-shrink: 0;
+  display: flex;
+  gap: 12px;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 10 — ACOMPANHAR FRETE
+   ═══════════════════════════════════════════ */
+
+.track-map {
+  height: 260px;
+  background: linear-gradient(160deg, #0D2847, #1a3a5c);
+  position: relative;
+  overflow: hidden;
+}
+.track-map .map-grid {
+  background: 
+    linear-gradient(rgba(59,130,246,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.truck-marker {
+  position: absolute;
+  top: 45%;
+  left: 55%;
+  width: 48px; height: 48px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 0 20px rgba(34,197,94,0.5);
+  border: 3px solid white;
+  animation: truckPulse 2s ease infinite;
+}
+@keyframes truckPulse {
+  0%,100% { box-shadow: 0 0 20px rgba(34,197,94,0.5); }
+  50% { box-shadow: 0 0 30px rgba(34,197,94,0.8); }
+}
+.track-eta-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  color: white;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 700;
+}
+.track-bottom {
+  margin-top: -20px;
+  position: relative;
+  z-index: 2;
+}
+.track-card {
+  margin: 0 20px 12px;
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.track-driver-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.track-driver-info h4 { font-size: 16px; font-weight: 700; }
+.track-driver-info p { font-size: 12px; color: var(--gray-500); }
+.track-status-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin-top: 16px;
+}
+.track-status-steps::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  background: var(--gray-200);
+}
+.track-status-steps::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  width: 50%;
+  height: 3px;
+  background: var(--green);
+}
+.track-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+.track-step-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: white;
+  background: var(--gray-300);
+}
+.track-step-dot.done { background: var(--green); }
+.track-step-dot.current { background: var(--primary); box-shadow: 0 0 12px rgba(30,91,184,0.4); }
+.track-step-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-align: center;
+  max-width: 60px;
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 11 — OCORRÊNCIA
+   ═══════════════════════════════════════════ */
+
+.occ-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+.occ-type-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+.occ-type-card.selected { border-color: var(--primary); background: var(--primary-50); }
+.occ-type-card i {
+  font-size: 28px;
+  margin-bottom: 8px;
+  display: block;
+}
+.occ-type-card span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-700);
+}
+
+.occ-solution-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin: 0 20px 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+.occ-solution-card:active { border-color: var(--primary); }
+.occ-sol-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.occ-sol-info { flex: 1; }
+.occ-sol-info h4 { font-size: 15px; font-weight: 700; }
+.occ-sol-info p { font-size: 12px; color: var(--gray-500); line-height: 1.4; }
+
+/* ═══════════════════════════════════════════
+   SCREEN 12 — PLANOS
+   ═══════════════════════════════════════════ */
+
+.plan-card {
+  margin: 0 20px 16px;
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.plan-card.basic {
+  background: white;
+  border: 2px solid var(--gray-200);
+}
+.plan-card.pro {
+  background: linear-gradient(135deg, var(--primary-50), white);
+  border: 2px solid var(--primary-300);
+}
+.plan-card.plus {
+  background: linear-gradient(135deg, var(--primary-900), var(--primary-700));
+  color: white;
+}
+.plan-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.plan-card.basic .plan-badge { background: var(--gray-100); color: var(--gray-600); }
+.plan-card.pro .plan-badge { background: var(--primary-100); color: var(--primary); }
+.plan-card.plus .plan-badge { background: rgba(255,255,255,0.15); color: var(--green-400); }
+.plan-price {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.plan-price span { font-size: 14px; font-weight: 600; opacity: 0.6; }
+.plan-desc {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.plan-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.plan-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.plan-features li i { font-size: 14px; }
+.plan-card.basic .plan-features li i { color: var(--gray-400); }
+.plan-card.pro .plan-features li i { color: var(--primary); }
+.plan-card.plus .plan-features li i { color: var(--green-400); }
+.plan-popular {
+  position: absolute;
+  top: 16px; right: -28px;
+  background: var(--amber);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 32px;
+  transform: rotate(45deg);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════ */
+
+.px-20 { padding-left: 20px; padding-right: 20px; }
+.py-16 { padding-top: 16px; padding-bottom: 16px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-24 { margin-bottom: 24px; }
+.text-center { text-align: center; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+
+@media (max-width: 430px) {
+  .phone-frame {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 1: SPLASH
+       ═══════════════════════════════════════ -->
+  <div class="screen splash-screen active" id="screen-splash">
+    <div class="status-bar dark">
+      <span>9:41</span>
+      <div class="status-bar-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div class="splash-bg-pattern"></div>
+    <div class="splash-content">
+      <div class="splash-logo">
+        <i class="fas fa-truck-moving"></i>
+      </div>
+      <div class="splash-name">CARG<span>GO</span></div>
+      <div class="splash-tagline">Frete inteligente para o agronegócio</div>
+      <div class="splash-dots">
+        <div class="splash-dot active"></div>
+        <div class="splash-dot"></div>
+        <div class="splash-dot"></div>
+      </div>
+    </div>
+    <div class="splash-bottom">
+      <button class="btn btn-green btn-block btn-lg" onclick="goTo('screen-profile')">
+        Começar agora <i class="fas fa-arrow-right"></i>
+      </button>
+      <p style="text-align:center;color:rgba(255,255,255,0.4);font-size:12px;margin-top:12px;">
+        Opção 2 de nome: <strong>SafraFrete</strong> — escolhemos <strong>CARGGO</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 2: PROFILE CHOICE
+       ═══════════════════════════════════════ -->
+  <div class="screen profile-choice" id="screen-profile">
+    <div class="status-bar light">
+      <span>9:41</span>
+      <div class="status-bar-icons" style="color:var(--gray-600)">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div class="profile-header" style="padding-top:20px">
+      <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--green-700));display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px">
+        <i class="fas fa-truck-moving" style="color:white;font-size:20px"></i>
+      </div>
+      <h1>Como você quer<br>usar o CARGGO?</h1>
+      <p>Escolha seu perfil para personalizar sua experiência</p>
+    </div>
+    <div class="profile-cards">
+      <div class="profile-card" onclick="goTo('screen-login','motorista')">
+        <div class="profile-card-icon"><i class="fas fa-steering-wheel fa-truck"></i></div>
+        <h3>Sou Motorista</h3>
+        <p>Encontre fretes compatíveis, negocie valores e gerencie suas viagens</p>
+        <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+      <div class="profile-card" onclick="goTo('screen-login','embarcador')">
+        <div class="profile-card-icon"><i class="fas fa-warehouse"></i></div>
+        <h3>Sou Embarcador</h3>
+        <p>Publique fretes, encontre motoristas qualificados e acompanhe entregas</p>
+        <div class="arrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--gray-400);font-size:13px;padding:0 24px;">
+      Você pode alterar seu perfil depois nas configurações
+    </p>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 3: LOGIN
+       ═══════════════════════════════════════ -->
+  <div class="screen login-screen" id="screen-login">
+    <div class="status-bar dark">
+      <span>9:41</span>
+      <div class="status-bar-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div class="login-top">
+      <button class="detail-back" onclick="goTo('screen-profile')" style="margin-bottom:8px">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <h1>Entrar no CARGGO</h1>
+      <p>Acesse sua conta ou crie uma nova</p>
+    </div>
+    <div class="scroll-content">
+      <div class="login-form">
+        <div class="input-group">
+          <label>Telefone ou CPF/CNPJ</label>
+          <div class="input-with-icon">
+            <i class="fas fa-phone"></i>
+            <input class="input-field" placeholder="(66) 99999-0000" type="tel">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Senha</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock"></i>
+            <input class="input-field" placeholder="••••••••" type="password">
+          </div>
+        </div>
+        <p style="text-align:right;font-size:13px;color:var(--primary);font-weight:600;cursor:pointer;">
+          Esqueci a senha
+        </p>
+        <button class="btn btn-primary btn-block btn-lg" id="login-btn" onclick="loginAction()">
+          Entrar
+        </button>
+        <div class="login-divider">ou continue com</div>
+        <div class="social-btns">
+          <button class="social-btn"><i class="fab fa-google"></i></button>
+          <button class="social-btn"><i class="fab fa-apple"></i></button>
+          <button class="social-btn"><i class="fab fa-facebook-f"></i></button>
+        </div>
+        <p style="text-align:center;font-size:13px;color:var(--gray-500);margin-top:16px">
+          Não tem conta? <span style="color:var(--primary);font-weight:700;cursor:pointer">Cadastre-se grátis</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 4: HOME MOTORISTA
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-home-motorista">
+    <div class="status-bar dark" style="background:var(--primary-900)">
+      <span>9:41</span>
+      <div class="status-bar-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div class="home-header">
+      <div class="header-row">
+        <div class="header-greeting">
+          <h2>Olá, Carlos! 👋</h2>
+          <p>Motorista • Carreta LS</p>
+        </div>
+        <div class="header-actions">
+          <button class="header-icon-btn" onclick="goTo('screen-chat')">
+            <i class="fas fa-comment-dots"></i>
+            <span class="badge">3</span>
+          </button>
+          <button class="header-icon-btn" onclick="goTo('screen-driver-status')">
+            <i class="fas fa-user-circle"></i>
+          </button>
+        </div>
+      </div>
+      <div class="status-toggle">
+        <button class="status-toggle-item active">🟢 Livre</button>
+        <button class="status-toggle-item">Em Rota</button>
+        <button class="status-toggle-item">Parado</button>
+      </div>
+    </div>
+
+    <div class="scroll-content" style="padding-top:24px">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input placeholder="Buscar fretes por rota, produto...">
+      </div>
+      <div class="chips-row">
+        <div class="chip active"><i class="fas fa-fire" style="font-size:11px"></i> Todos</div>
+        <div class="chip">Soja</div>
+        <div class="chip">Milho</div>
+        <div class="chip">Bate e volta</div>
+        <div class="chip">PIX</div>
+        <div class="chip">Hoje</div>
+        <div class="chip">+500km</div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">Fretes disponíveis</span>
+        <span class="section-link">Filtros <i class="fas fa-sliders-h"></i></span>
+      </div>
+
+      <!-- Frete 1 -->
+      <div class="frete-card" onclick="goTo('screen-detalhe-frete')">
+        <div class="frete-card-top">
+          <div class="frete-route">
+            <div class="route-dots">
+              <div class="dot-green"></div>
+              <div class="line"></div>
+              <div class="dot-red"></div>
+            </div>
+            <div class="route-info">
+              <div class="route-origin">Primavera do Leste, MT</div>
+              <div style="font-size:11px;color:var(--gray-400)">Fazenda Nova</div>
+              <div class="route-dest">Rondonópolis, MT</div>
+              <div style="font-size:11px;color:var(--gray-400)">AMAGGI Terminal</div>
+            </div>
+          </div>
+          <div class="frete-value">
+            <div class="price">R$ 60<span style="font-size:14px">,00</span></div>
+            <div class="unit">por tonelada</div>
+          </div>
+        </div>
+        <div class="frete-meta">
+          <span class="frete-meta-item"><i class="fas fa-road"></i> 240 km</span>
+          <span class="frete-meta-item"><i class="fas fa-weight-hanging"></i> 37t</span>
+          <span class="frete-meta-item"><i class="fas fa-calendar"></i> Amanhã 06h</span>
+          <span class="frete-meta-item"><i class="fas fa-clock"></i> Janela: 12h</span>
+        </div>
+        <div class="frete-tags">
+          <span class="frete-tag tag-soja">Soja</span>
+          <span class="frete-tag tag-bateVolta">Bate e volta</span>
+          <span class="frete-tag tag-pix">PIX</span>
+        </div>
+      </div>
+
+      <!-- Frete 2 -->
+      <div class="frete-card" onclick="goTo('screen-detalhe-frete')">
+        <div class="frete-card-top">
+          <div class="frete-route">
+            <div class="route-dots">
+              <div class="dot-green"></div>
+              <div class="line"></div>
+              <div class="dot-red"></div>
+            </div>
+            <div class="route-info">
+              <div class="route-origin">Ponta Porã, MS</div>
+              <div style="font-size:11px;color:var(--gray-400)">Fazenda São Jorge</div>
+              <div class="route-dest">Maringá, PR</div>
+              <div style="font-size:11px;color:var(--gray-400)">Cocamar Cooperativa</div>
+            </div>
+          </div>
+          <div class="frete-value">
+            <div class="price">R$ 128<span style="font-size:14px">,00</span></div>
+            <div class="unit">por tonelada</div>
+          </div>
+        </div>
+        <div class="frete-meta">
+          <span class="frete-meta-item"><i class="fas fa-road"></i> 520 km</span>
+          <span class="frete-meta-item"><i class="fas fa-weight-hanging"></i> 38t</span>
+          <span class="frete-meta-item"><i class="fas fa-calendar"></i> Seg 28/02</span>
+        </div>
+        <div class="frete-tags">
+          <span class="frete-tag tag-milho">Milho</span>
+          <span class="frete-tag tag-pix">PIX</span>
+        </div>
+      </div>
+
+      <!-- Frete 3 -->
+      <div class="frete-card">
+        <div class="frete-card-top">
+          <div class="frete-route">
+            <div class="route-dots">
+              <div class="dot-green"></div>
+              <div class="line"></div>
+              <div class="dot-red"></div>
+            </div>
+            <div class="route-info">
+              <div class="route-origin">Luís Eduardo Magalhães, BA</div>
+              <div style="font-size:11px;color:var(--gray-400)">Fazenda Celeiro</div>
+              <div class="route-dest">Salvador, BA</div>
+              <div style="font-size:11px;color:var(--gray-400)">Porto de Salvador</div>
+            </div>
+          </div>
+          <div class="frete-value">
+            <div class="price">R$ 95<span style="font-size:14px">,00</span></div>
+            <div class="unit">por tonelada</div>
+          </div>
+        </div>
+        <div class="frete-meta">
+          <span class="frete-meta-item"><i class="fas fa-road"></i> 870 km</span>
+          <span class="frete-meta-item"><i class="fas fa-weight-hanging"></i> 40t</span>
+          <span class="frete-meta-item"><i class="fas fa-calendar"></i> Ter 01/03</span>
+        </div>
+        <div class="frete-tags">
+          <span class="frete-tag tag-algodao">Algodão</span>
+        </div>
+      </div>
+
+      <!-- Frete 4 -->
+      <div class="frete-card">
+        <div class="frete-card-top">
+          <div class="frete-route">
+            <div class="route-dots">
+              <div class="dot-green"></div>
+              <div class="line"></div>
+              <div class="dot-red"></div>
+            </div>
+            <div class="route-info">
+              <div class="route-origin">Sorriso, MT</div>
+              <div style="font-size:11px;color:var(--gray-400)">Cooperativa Agro Norte</div>
+              <div class="route-dest">Santos, SP</div>
+              <div style="font-size:11px;color:var(--gray-400)">Terminal Portuário</div>
+            </div>
+          </div>
+          <div class="frete-value">
+            <div class="price">R$ 210<span style="font-size:14px">,00</span></div>
+            <div class="unit">por tonelada</div>
+          </div>
+        </div>
+        <div class="frete-meta">
+          <span class="frete-meta-item"><i class="fas fa-road"></i> 1.950 km</span>
+          <span class="frete-meta-item"><i class="fas fa-weight-hanging"></i> 37t</span>
+          <span class="frete-meta-item"><i class="fas fa-calendar"></i> Qua 02/03</span>
+        </div>
+        <div class="frete-tags">
+          <span class="frete-tag tag-soja">Soja</span>
+        </div>
+      </div>
+
+      <!-- Frete 5 -->
+      <div class="frete-card">
+        <div class="frete-card-top">
+          <div class="frete-route">
+            <div class="route-dots">
+              <div class="dot-green"></div>
+              <div class="line"></div>
+              <div class="dot-red"></div>
+            </div>
+            <div class="route-info">
+              <div class="route-origin">Rio Verde, GO</div>
+              <div style="font-size:11px;color:var(--gray-400)">Grupo SLC</div>
+              <div class="route-dest">Paranaguá, PR</div>
+              <div style="font-size:11px;color:var(--gray-400)">Porto Cotriguaçu</div>
+            </div>
+          </div>
+          <div class="frete-value">
+            <div class="price">R$ 155<span style="font-size:14px">,00</span></div>
+            <div class="unit">por tonelada</div>
+          </div>
+        </div>
+        <div class="frete-meta">
+          <span class="frete-meta-item"><i class="fas fa-road"></i> 1.120 km</span>
+          <span class="frete-meta-item"><i class="fas fa-weight-hanging"></i> 36t</span>
+          <span class="frete-meta-item"><i class="fas fa-calendar"></i> Qui 03/03</span>
+        </div>
+        <div class="frete-tags">
+          <span class="frete-tag tag-soja">Soja</span>
+          <span class="frete-tag tag-pix">PIX</span>
+        </div>
+      </div>
+
+      <!-- Frete 6 -->
+      <div class="frete-card">
+        <div class="frete-card-top">
+          <div class="frete-route">
+            <div class="route-dots">
+              <div class="dot-green"></div>
+              <div class="line"></div>
+              <div class="dot-red"></div>
+            </div>
+            <div class="route-info">
+              <div class="route-origin">Ribeirão Preto, SP</div>
+              <div style="font-size:11px;color:var(--gray-400)">Usina São Martinho</div>
+              <div class="route-dest">Campinas, SP</div>
+              <div style="font-size:11px;color:var(--gray-400)">Centro de Distribuição</div>
+            </div>
+          </div>
+          <div class="frete-value">
+            <div class="price">R$ 42<span style="font-size:14px">,00</span></div>
+            <div class="unit">por tonelada</div>
+          </div>
+        </div>
+        <div class="frete-meta">
+          <span class="frete-meta-item"><i class="fas fa-road"></i> 310 km</span>
+          <span class="frete-meta-item"><i class="fas fa-weight-hanging"></i> 32t</span>
+          <span class="frete-meta-item"><i class="fas fa-calendar"></i> Hoje 14h</span>
+        </div>
+        <div class="frete-tags">
+          <span class="frete-tag tag-acucar">Açúcar</span>
+          <span class="frete-tag tag-bateVolta">Bate e volta</span>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+    </div>
+
+    <!-- Tab bar motorista -->
+    <div class="tab-bar" id="tab-motorista">
+      <button class="tab-item active" onclick="goTo('screen-home-motorista')">
+        <i class="fas fa-home"></i><span>Início</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-detalhe-frete')">
+        <i class="fas fa-route"></i><span>Fretes</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-driver-status')">
+        <i class="fas fa-user-circle"></i><span>Status</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-chat')">
+        <i class="fas fa-comment-dots"></i><span>Chat</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-ocorrencia')">
+        <i class="fas fa-exclamation-triangle"></i><span>Ajuda</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 5: DETALHE DO FRETE
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-detalhe-frete">
+    <div class="status-bar dark" style="background:var(--primary-900)">
+      <span>9:41</span>
+      <div class="status-bar-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div class="detail-header">
+      <button class="detail-back" onclick="goTo('screen-home-motorista')">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+      <div class="detail-map-mock">
+        <div class="map-grid"></div>
+        <div class="map-route-line"></div>
+        <div class="map-km-badge"><i class="fas fa-road"></i> 240 km • 3h20</div>
+      </div>
+    </div>
+
+    <div class="scroll-content" style="padding-top:0">
+      <div class="detail-content">
+        <!-- Route card -->
+        <div class="detail-route-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--gray-500);margin-bottom:2px">VALOR DO FRETE</div>
+              <div style="font-size:28px;font-weight:800;color:var(--green-700)">R$ 60,00 <span style="font-size:14px;color:var(--gray-400);font-weight:600">/ton</span></div>
+            </div>
+            <span class="pill pill-green"><span class="pill-dot"></span> Disponível</span>
+          </div>
+          <div class="frete-route" style="margin-bottom:16px">
+            <div class="route-dots">
+              <div class="dot-green"></div>
+              <div class="line"></div>
+              <div class="dot-red"></div>
+            </div>
+            <div class="route-info">
+              <div class="route-origin">Fazenda Nova — Primavera do Leste, MT</div>
+              <div class="route-dest" style="margin-top:8px">AMAGGI Terminal — Rondonópolis, MT</div>
+            </div>
+          </div>
+          <div class="frete-tags">
+            <span class="frete-tag tag-soja">Soja</span>
+            <span class="frete-tag tag-bateVolta">Bate e volta</span>
+            <span class="frete-tag tag-pix">PIX</span>
+          </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="detail-section">
+          <h4>Informações do frete</h4>
+          <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+            <div class="detail-info-row"><i class="fas fa-box"></i> <strong>Produto:</strong> Soja em grãos</div>
+            <div class="detail-info-row"><i class="fas fa-weight-hanging"></i> <strong>Peso:</strong> 37 toneladas</div>
+            <div class="detail-info-row"><i class="fas fa-calendar-alt"></i> <strong>Coleta:</strong> Amanhã, 06h - 18h</div>
+            <div class="detail-info-row"><i class="fas fa-truck"></i> <strong>Veículo:</strong> Carreta LS / Bitrem</div>
+            <div class="detail-info-row"><i class="fas fa-money-bill-wave"></i> <strong>Pagamento:</strong> PIX em 24h</div>
+            <div class="detail-info-row"><i class="fas fa-shield-alt"></i> <strong>Proteção:</strong> Plano PRO (cobertura parcial)</div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="detail-section">
+          <h4>Timeline do frete</h4>
+          <div class="detail-timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot-col">
+                <div class="timeline-dot" style="background:var(--green)"><i class="fas fa-check"></i></div>
+                <div class="timeline-line"></div>
+              </div>
+              <div class="timeline-content">
+                <h5>Coleta na Fazenda Nova</h5>
+                <p>Primavera do Leste, MT • Amanhã 06h-18h</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot-col">
+                <div class="timeline-dot" style="background:var(--primary)"><i class="fas fa-truck"></i></div>
+                <div class="timeline-line"></div>
+              </div>
+              <div class="timeline-content">
+                <h5>Transporte em rota</h5>
+                <p>240 km — tempo estimado: 3h20</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot-col">
+                <div class="timeline-dot" style="background:var(--gray-300)"><i class="fas fa-flag"></i></div>
+              </div>
+              <div class="timeline-content">
+                <h5>Descarga AMAGGI</h5>
+                <p>Rondonópolis, MT</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embarcador info -->
+        <div class="detail-section">
+          <h4>Embarcador</h4>
+          <div class="card" style="padding:16px;display:flex;align-items:center;gap:12px">
+            <div class="avatar" style="background:linear-gradient(135deg,var(--green),var(--green-700))">FN</div>
+            <div style="flex:1">
+              <div style="font-weight:700;font-size:15px">Fazenda Nova Agrícola</div>
+              <div style="font-size:12px;color:var(--gray-500)">Membro desde 2023 • 48 fretes</div>
+              <div class="stars" style="margin-top:2px">★★★★★ <span style="color:var(--gray-500);font-size:12px">4.9</span></div>
+            </div>
+            <button style="border:none;background:var(--primary-50);width:36px;height:36px;border-radius:50%;color:var(--primary);cursor:pointer;font-size:16px">
+              <i class="fas fa-phone"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Requisitos -->
+        <div class="detail-section">
+          <h4>Requisitos</h4>
+          <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--gray-600)">
+            <div><i class="fas fa-check-circle" style="color:var(--green);margin-right:6px"></i> Lona obrigatória</div>
+            <div><i class="fas fa-check-circle" style="color:var(--green);margin-right:6px"></i> Documentação em dia</div>
+            <div><i class="fas fa-check-circle" style="color:var(--green);margin-right:6px"></i> Nota fiscal digital</div>
+          </div>
+        </div>
+
+        <div style="height:8px"></div>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn btn-outline" style="flex:1" onclick="goTo('screen-chat')">
+        <i class="fas fa-comments"></i> Negociar
+      </button>
+      <button class="btn btn-green" style="flex:2">
+        <i class="fas fa-check"></i> Aceitar Frete
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 6: STATUS MOTORISTA
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-driver-status">
+    <div class="status-bar dark" style="background:var(--primary-900)">
+      <span>9:41</span>
+      <div class="status-bar-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div class="driver-status-hero">
+      <button class="detail-back" onclick="goTo('screen-home-motorista')">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+      <div class="driver-big-status livre">
+        <i class="fas fa-truck"></i>
+      </div>
+      <div class="driver-status-label">LIVRE</div>
+      <div class="driver-status-sub">Disponível para novos fretes</div>
+    </div>
+
+    <div class="scroll-content">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number" style="color:var(--green)">12</div>
+          <div class="stat-label">Fretes este mês</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:var(--primary)">4.8</div>
+          <div class="stat-label">Avaliação</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" style="color:var(--amber)">R$ 8.2k</div>
+          <div class="stat-label">Faturamento</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">Meu perfil</span>
+      </div>
+      <div style="padding:0 20px;margin-bottom:20px">
+        <div class="card" style="padding:20px">
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+            <div class="avatar" style="width:56px;height:56px;font-size:20px">CA</div>
+            <div>
+              <div style="font-weight:700;font-size:17px">Carlos Almeida</div>
+              <div style="font-size:13px;color:var(--gray-500)">CPF: •••.456.789-••</div>
+              <div class="stars">★★★★★ <span style="color:var(--gray-500)">4.8 (48 avaliações)</span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span class="pill pill-green">🏷 Pontual</span>
+            <span class="pill pill-blue">💬 Boa comunicação</span>
+            <span class="pill pill-amber">🛡 Cuidadoso</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">Veículo</span>
+      </div>
+      <div style="padding:0 20px;margin-bottom:20px">
+        <div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px">
+          <div class="detail-info-row"><i class="fas fa-truck"></i> <strong>Tipo:</strong> Carreta LS (3 eixos)</div>
+          <div class="detail-info-row"><i class="fas fa-hashtag"></i> <strong>Placa:</strong> ABC-1D23</div>
+          <div class="detail-info-row"><i class="fas fa-weight-hanging"></i> <strong>Capacidade:</strong> 37 toneladas</div>
+          <div class="detail-info-row"><i class="fas fa-file-alt"></i> <strong>Docs:</strong> <span style="color:var(--green);font-weight:600">Verificados ✓</span></div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">Último frete</span>
+      </div>
+      <div class="frete-card" style="margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700;font-size:14px">Sorriso, MT → Rondonópolis, MT</div>
+            <div style="font-size:12px;color:var(--gray-500)">Soja • 37t • Concluído ontem</div>
+          </div>
+          <span class="pill pill-green"><i class="fas fa-check" style="font-size:10px"></i> Finalizado</span>
+        </div>
+      </div>
+
+      <div style="padding:0 20px 20px">
+        <button class="btn btn-ghost btn-block" onclick="goTo('screen-planos')">
+          <i class="fas fa-shield-alt"></i> Ver meus planos de proteção
+        </button>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-item" onclick="goTo('screen-home-motorista')">
+        <i class="fas fa-home"></i><span>Início</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-detalhe-frete')">
+        <i class="fas fa-route"></i><span>Fretes</span>
+      </button>
+      <button class="tab-item active" onclick="goTo('screen-driver-status')">
+        <i class="fas fa-user-circle"></i><span>Status</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-chat')">
+        <i class="fas fa-comment-dots"></i><span>Chat</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-ocorrencia')">
+        <i class="fas fa-exclamation-triangle"></i><span>Ajuda</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 7: CHAT
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-chat">
+    <div class="status-bar light">
+      <span>9:41</span>
+      <div class="status-bar-icons" style="color:var(--gray-600)">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div class="chat-header">
+      <button style="border:none;background:none;font-size:18px;color:var(--gray-600);cursor:pointer" onclick="goTo('screen-home-motorista')">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <div class="avatar" style="width:38px;height:38px;font-size:14px;background:linear-gradient(135deg,var(--green),var(--green-700))">FN</div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:15px">Fazenda Nova Agrícola</div>
+        <div style="font-size:11px;color:var(--green)">● Online agora</div>
+      </div>
+      <button style="border:none;background:var(--gray-100);width:36px;height:36px;border-radius:50%;cursor:pointer;color:var(--gray-600)">
+        <i class="fas fa-phone"></i>
+      </button>
+    </div>
+
+    <div class="chat-messages" style="background:var(--gray-50)">
+      <div style="text-align:center;font-size:11px;color:var(--gray-400);margin:8px 0">Hoje, 08:32</div>
+      <div class="msg msg-received">
+        <div>Bom dia Carlos! Temos um frete de soja saindo amanhã cedo. Consegue?</div>
+        <div class="msg-time">08:32</div>
+      </div>
+      <div class="msg msg-sent">
+        <div>Bom dia! Consigo sim, estou livre. Qual o horário exato de coleta?</div>
+        <div class="msg-time">08:35</div>
+      </div>
+      <div class="msg msg-received">
+        <div>Preciso que esteja aqui até 06h da manhã. Soja a granel, 37 toneladas. Pagamento PIX após descarga.</div>
+        <div class="msg-time">08:37</div>
+      </div>
+      <div class="msg msg-sent">
+        <div>Perfeito, estarei aí no horário. Preciso de lona?</div>
+        <div class="msg-time">08:38</div>
+      </div>
+      <div class="msg msg-received">
+        <div>Sim, lona obrigatória. E traz nota fiscal digital pronta.</div>
+        <div class="msg-time">08:40</div>
+      </div>
+      <div class="msg msg-sent">
+        <div>Beleza, tudo certo! Vou aceitar o frete no app. 👍</div>
+        <div class="msg-time">08:41</div>
+      </div>
+    </div>
+
+    <div class="chat-templates">
+      <button class="chat-template-btn">⏱ Chego em 40 min</button>
+      <button class="chat-template-btn">🚛 Já estou no local</button>
+      <button class="chat-template-btn">⚠️ Problema na rota</button>
+      <button class="chat-template-btn">💰 Ajustar valor</button>
+      <button class="chat-template-btn">📋 Docs prontos</button>
+    </div>
+
+    <div class="chat-input-bar">
+      <button style="border:none;background:none;color:var(--gray-400);font-size:20px;cursor:pointer"><i class="fas fa-camera"></i></button>
+      <input class="chat-input" placeholder="Digite uma mensagem...">
+      <button class="chat-send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 8: HOME EMBARCADOR
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-home-embarcador">
+    <div class="status-bar dark" style="background:var(--primary-900)">
+      <span>9:41</span>
+      <div class="status-bar-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div class="home-header">
+      <div class="header-row">
+        <div class="header-greeting">
+          <h2>Fazenda Nova 🌾</h2>
+          <p>Embarcador • Primavera do Leste/MT</p>
+        </div>
+        <div class="header-actions">
+          <button class="header-icon-btn">
+            <i class="fas fa-bell"></i>
+            <span class="badge">5</span>
+          </button>
+          <button class="header-icon-btn">
+            <i class="fas fa-cog"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-content" style="padding-top:24px">
+      <div class="emb-summary-cards">
+        <div class="emb-summary-card emb-s1">
+          <div class="emb-num">3</div>
+          <div class="emb-label">Abertos</div>
+        </div>
+        <div class="emb-summary-card emb-s2">
+          <div class="emb-num">2</div>
+          <div class="emb-label">Em andamento</div>
+        </div>
+        <div class="emb-summary-card emb-s3">
+          <div class="emb-num">18</div>
+          <div class="emb-label">Concluídos</div>
+        </div>
+      </div>
+
+      <div style="padding:0 20px 16px">
+        <button class="btn btn-green btn-block btn-lg" onclick="goTo('screen-criar-frete')">
+          <i class="fas fa-plus"></i> Criar novo frete
+        </button>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">Fretes em andamento</span>
+        <span class="section-link" onclick="goTo('screen-acompanhar')">Ver mapa →</span>
+      </div>
+
+      <div class="emb-frete-item" onclick="goTo('screen-acompanhar')">
+        <div class="emb-frete-icon" style="background:var(--green-100);color:var(--green-700)">
+          <i class="fas fa-truck-moving"></i>
+        </div>
+        <div class="emb-frete-info">
+          <h4>Soja → Rondonópolis</h4>
+          <p>Carlos A. • Carreta LS • <span style="color:var(--green);font-weight:600">Em rota</span></p>
+        </div>
+        <span class="pill pill-green" style="font-size:11px"><span class="pill-dot"></span> Em rota</span>
+      </div>
+
+      <div class="emb-frete-item">
+        <div class="emb-frete-icon" style="background:var(--amber-100);color:var(--amber-700)">
+          <i class="fas fa-box-open"></i>
+        </div>
+        <div class="emb-frete-info">
+          <h4>Milho → Maringá</h4>
+          <p>Roberto S. • Bitrem • <span style="color:var(--amber);font-weight:600">Carregando</span></p>
+        </div>
+        <span class="pill pill-amber" style="font-size:11px"><span class="pill-dot"></span> Carregando</span>
+      </div>
+
+      <div class="section-header" style="margin-top:20px">
+        <span class="section-title">Fretes abertos</span>
+        <span class="section-link">Ver todos</span>
+      </div>
+
+      <div class="emb-frete-item">
+        <div class="emb-frete-icon" style="background:var(--primary-100);color:var(--primary)">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <div class="emb-frete-info">
+          <h4>Algodão → Salvador</h4>
+          <p>3 motoristas interessados</p>
+        </div>
+        <span class="pill pill-blue" style="font-size:11px">3 candidatos</span>
+      </div>
+
+      <div class="emb-frete-item">
+        <div class="emb-frete-icon" style="background:var(--primary-100);color:var(--primary)">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <div class="emb-frete-info">
+          <h4>Soja → Santos</h4>
+          <p>Publicado há 2h • Sem candidatos</p>
+        </div>
+        <span class="pill pill-gray" style="font-size:11px">Aguardando</span>
+      </div>
+
+      <div class="section-header" style="margin-top:20px">
+        <span class="section-title">Motoristas favoritos</span>
+      </div>
+
+      <div style="display:flex;gap:12px;padding:0 20px 20px;overflow-x:auto">
+        <div style="text-align:center;min-width:72px">
+          <div class="avatar" style="margin:0 auto 6px;border:2px solid var(--green)">CA</div>
+          <div style="font-size:12px;font-weight:600">Carlos A.</div>
+          <span class="pill pill-green" style="font-size:10px;padding:2px 8px">Livre</span>
+        </div>
+        <div style="text-align:center;min-width:72px">
+          <div class="avatar" style="margin:0 auto 6px;background:linear-gradient(135deg,var(--amber-300),var(--amber))">RS</div>
+          <div style="font-size:12px;font-weight:600">Roberto S.</div>
+          <span class="pill pill-amber" style="font-size:10px;padding:2px 8px">Em rota</span>
+        </div>
+        <div style="text-align:center;min-width:72px">
+          <div class="avatar" style="margin:0 auto 6px;background:linear-gradient(135deg,var(--gray-300),var(--gray-500))">MF</div>
+          <div style="font-size:12px;font-weight:600">Marcos F.</div>
+          <span class="pill pill-gray" style="font-size:10px;padding:2px 8px">Manutenção</span>
+        </div>
+        <div style="text-align:center;min-width:72px">
+          <div class="avatar" style="margin:0 auto 6px;background:linear-gradient(135deg,var(--green-300),var(--green))">JP</div>
+          <div style="font-size:12px;font-weight:600">João P.</div>
+          <span class="pill pill-green" style="font-size:10px;padding:2px 8px">Livre</span>
+        </div>
+      </div>
+
+      <div style="height:8px"></div>
+    </div>
+
+    <div class="tab-bar" id="tab-embarcador">
+      <button class="tab-item active" onclick="goTo('screen-home-embarcador')">
+        <i class="fas fa-home"></i><span>Início</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-criar-frete')">
+        <i class="fas fa-plus-circle"></i><span>Criar</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-acompanhar')">
+        <i class="fas fa-map-marked-alt"></i><span>Rastrear</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-chat')">
+        <i class="fas fa-comment-dots"></i><span>Chat</span>
+      </button>
+      <button class="tab-item" onclick="goTo('screen-planos')">
+        <i class="fas fa-shield-alt"></i><span>Planos</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 9: CRIAR FRETE WIZARD
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-criar-frete" style="background:var(--white)">
+    <div class="status-bar light">
+      <span>9:41</span>
+      <div class="status-bar-icons" style="color:var(--gray-600)">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div style="padding:8px 24px 0;display:flex;align-items:center;gap:12px">
+      <button style="border:none;background:none;font-size:18px;color:var(--gray-600);cursor:pointer" onclick="goTo('screen-home-embarcador')">
+        <i class="fas fa-times"></i>
+      </button>
+      <span style="font-weight:700;font-size:17px">Criar novo frete</span>
+    </div>
+
+    <div class="wizard-progress">
+      <div class="wizard-step done"></div>
+      <div class="wizard-step current"></div>
+      <div class="wizard-step"></div>
+      <div class="wizard-step"></div>
+    </div>
+
+    <div class="wizard-content" style="padding-bottom:0">
+      <div class="wizard-title">Dados da carga</div>
+      <div class="wizard-sub">Passo 2 de 4 — Informe o produto e peso</div>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="input-group">
+          <label>Tipo de produto</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <div class="chip active">🌾 Soja</div>
+            <div class="chip">🌽 Milho</div>
+            <div class="chip">🧶 Algodão</div>
+            <div class="chip">🧪 Adubo</div>
+            <div class="chip">☕ Café</div>
+            <div class="chip">🍬 Açúcar</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Peso total (toneladas)</label>
+          <input class="input-field" placeholder="Ex: 37" type="number" value="37">
+        </div>
+
+        <div class="input-group">
+          <label>Tipo de veículo necessário</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <div class="chip">Truck</div>
+            <div class="chip active">Carreta LS</div>
+            <div class="chip">Bitrem</div>
+            <div class="chip">Rodotrem</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Observações para o motorista</label>
+          <textarea class="input-field" rows="3" placeholder="Ex: Lona obrigatória. Chegar com documentação em dia." style="resize:none;font-family:var(--font-main)">Lona obrigatória. Apresentar NF-e digital na balança.</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="wizard-footer">
+      <button class="btn btn-outline" style="flex:1">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+      <button class="btn btn-primary" style="flex:2">
+        Próximo <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 10: ACOMPANHAR FRETE
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-acompanhar">
+    <div class="status-bar dark" style="position:absolute;z-index:10;width:100%;">
+      <span>9:41</span>
+      <div class="status-bar-icons">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+
+    <div class="track-map">
+      <div class="map-grid"></div>
+      <!-- Route visualization -->
+      <div style="position:absolute;top:50%;left:15%;right:15%;height:3px;background:var(--gray-700);border-radius:2px">
+        <div style="position:absolute;left:0;top:0;width:55%;height:100%;background:var(--green);border-radius:2px;box-shadow:0 0 10px rgba(34,197,94,0.5)"></div>
+      </div>
+      <div style="position:absolute;top:calc(50% - 6px);left:15%;width:12px;height:12px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)"></div>
+      <div style="position:absolute;top:calc(50% - 6px);right:15%;width:12px;height:12px;border-radius:50%;background:var(--error);border:2px solid #FCA5A5"></div>
+      <div class="truck-marker">
+        <i class="fas fa-truck"></i>
+      </div>
+      <div class="track-eta-badge">
+        <i class="fas fa-clock"></i> ETA: 1h45 min
+      </div>
+      <button style="position:absolute;top:62px;left:16px;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);border:none;color:white;padding:8px 14px;border-radius:var(--radius-md);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-main)" onclick="goTo('screen-home-embarcador')">
+        <i class="fas fa-arrow-left"></i> Voltar
+      </button>
+    </div>
+
+    <div class="track-bottom scroll-content">
+      <div class="track-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span style="font-size:12px;font-weight:700;color:var(--gray-500);text-transform:uppercase">Frete #2847</span>
+          <span class="pill pill-green"><span class="pill-dot"></span> Em rota</span>
+        </div>
+        <div class="track-driver-row">
+          <div class="avatar">CA</div>
+          <div class="track-driver-info">
+            <h4>Carlos Almeida</h4>
+            <p>Carreta LS • Placa ABC-1D23 • ★ 4.8</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button style="width:36px;height:36px;border-radius:50%;border:none;background:var(--primary-50);color:var(--primary);cursor:pointer">
+              <i class="fas fa-phone"></i>
+            </button>
+            <button style="width:36px;height:36px;border-radius:50%;border:none;background:var(--primary-50);color:var(--primary);cursor:pointer" onclick="goTo('screen-chat')">
+              <i class="fas fa-comment"></i>
+            </button>
+          </div>
+        </div>
+
+        <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:14px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+            <span style="color:var(--gray-500)">Primavera do Leste</span>
+            <span style="color:var(--gray-500)">Rondonópolis</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700">
+            <span>Saiu 08:15</span>
+            <span>Previsão 11:35</span>
+          </div>
+        </div>
+
+        <div class="track-status-steps">
+          <div class="track-step">
+            <div class="track-step-dot done"><i class="fas fa-check" style="font-size:10px"></i></div>
+            <span class="track-step-label">Coleta</span>
+          </div>
+          <div class="track-step">
+            <div class="track-step-dot done"><i class="fas fa-check" style="font-size:10px"></i></div>
+            <span class="track-step-label">Carregado</span>
+          </div>
+          <div class="track-step">
+            <div class="track-step-dot current"><i class="fas fa-truck" style="font-size:10px"></i></div>
+            <span class="track-step-label">Em rota</span>
+          </div>
+          <div class="track-step">
+            <div class="track-step-dot"><i class="fas fa-box-open" style="font-size:10px"></i></div>
+            <span class="track-step-label">Descarga</span>
+          </div>
+          <div class="track-step">
+            <div class="track-step-dot"><i class="fas fa-flag" style="font-size:10px"></i></div>
+            <span class="track-step-label">Finalizado</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div style="display:flex;gap:10px;padding:0 20px 20px">
+        <button class="btn btn-ghost btn-sm" style="flex:1" onclick="goTo('screen-ocorrencia')">
+          <i class="fas fa-exclamation-triangle"></i> Ocorrência
+        </button>
+        <button class="btn btn-ghost btn-sm" style="flex:1">
+          <i class="fas fa-file-alt"></i> Documentos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 11: OCORRÊNCIA
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-ocorrencia" style="background:white">
+    <div class="status-bar light">
+      <span>9:41</span>
+      <div class="status-bar-icons" style="color:var(--gray-600)">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div style="padding:8px 24px 0;display:flex;align-items:center;gap:12px;margin-bottom:8px">
+      <button style="border:none;background:none;font-size:18px;color:var(--gray-600);cursor:pointer" onclick="goTo('screen-home-motorista')">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <span style="font-weight:700;font-size:17px">Registrar Ocorrência</span>
+    </div>
+
+    <div class="scroll-content" id="occ-step1">
+      <div style="padding:8px 20px 16px">
+        <p style="font-size:14px;color:var(--gray-500)">Selecione o tipo de ocorrência</p>
+      </div>
+
+      <div class="occ-type-grid">
+        <div class="occ-type-card selected" onclick="showOccStep2()">
+          <i class="fas fa-circle-notch" style="color:var(--gray-700)"></i>
+          <span>Pneu furado</span>
+        </div>
+        <div class="occ-type-card" onclick="showOccStep2()">
+          <i class="fas fa-wrench" style="color:var(--amber)"></i>
+          <span>Mecânica</span>
+        </div>
+        <div class="occ-type-card" onclick="showOccStep2()">
+          <i class="fas fa-car-crash" style="color:var(--error)"></i>
+          <span>Acidente</span>
+        </div>
+        <div class="occ-type-card" onclick="showOccStep2()">
+          <i class="fas fa-clock" style="color:var(--primary)"></i>
+          <span>Atraso</span>
+        </div>
+        <div class="occ-type-card" onclick="showOccStep2()">
+          <i class="fas fa-road" style="color:var(--amber-700)"></i>
+          <span>Bloqueio estrada</span>
+        </div>
+        <div class="occ-type-card" onclick="showOccStep2()">
+          <i class="fas fa-box" style="color:var(--error)"></i>
+          <span>Carga avariada</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 - hidden by default, shown on click -->
+    <div class="scroll-content" id="occ-step2" style="display:none">
+      <div style="padding:8px 20px 16px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <div style="width:44px;height:44px;border-radius:var(--radius-md);background:#FEE2E2;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--error)">
+            <i class="fas fa-circle-notch"></i>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:16px">Pneu estourado</div>
+            <div style="font-size:13px;color:var(--gray-500)">Frete #2847 — Em rota</div>
+          </div>
+        </div>
+
+        <div style="background:var(--gray-50);border-radius:var(--radius-md);padding:14px;margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-600)">
+            <i class="fas fa-map-marker-alt" style="color:var(--error)"></i>
+            <span>BR-364, Km 187 — Jangada/MT</span>
+          </div>
+        </div>
+
+        <h4 style="font-size:16px;font-weight:800;margin-bottom:14px;color:var(--gray-900)">Escolha uma solução</h4>
+      </div>
+
+      <!-- Solution A -->
+      <div class="occ-solution-card">
+        <div class="occ-sol-icon" style="background:var(--green-100);color:var(--green-700)">
+          <i class="fas fa-phone-alt"></i>
+        </div>
+        <div class="occ-sol-info">
+          <h4>Assistência 24h</h4>
+          <p>Borracheiro parceiro a 12 km. Tempo estimado: 35 min.</p>
+        </div>
+        <button class="btn btn-green btn-sm" style="flex-shrink:0">Chamar</button>
+      </div>
+
+      <!-- Solution B -->
+      <div class="occ-solution-card">
+        <div class="occ-sol-icon" style="background:var(--amber-100);color:var(--amber-700)">
+          <i class="fas fa-file-invoice-dollar"></i>
+        </div>
+        <div class="occ-sol-info">
+          <h4>Reembolso / Rateio</h4>
+          <p>Solicite cobertura conforme seu plano de proteção.</p>
+        </div>
+        <button class="btn btn-amber btn-sm" style="flex-shrink:0">Solicitar</button>
+      </div>
+
+      <!-- Solution C -->
+      <div class="occ-solution-card">
+        <div class="occ-sol-icon" style="background:var(--primary-100);color:var(--primary)">
+          <i class="fas fa-camera"></i>
+        </div>
+        <div class="occ-sol-info">
+          <h4>Registrar e seguir</h4>
+          <p>Resolvi por conta — registrar evidência fotográfica.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="flex-shrink:0">Registrar</button>
+      </div>
+
+      <!-- Evidence section -->
+      <div style="padding:20px">
+        <h4 style="font-size:14px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px">Evidência</h4>
+        <div style="display:flex;gap:10px;margin-bottom:16px">
+          <div style="width:80px;height:80px;border-radius:var(--radius-md);background:var(--gray-100);display:flex;align-items:center;justify-content:center;border:2px dashed var(--gray-300);cursor:pointer;flex-direction:column;gap:4px">
+            <i class="fas fa-camera" style="color:var(--gray-400);font-size:20px"></i>
+            <span style="font-size:10px;color:var(--gray-400);font-weight:600">Foto</span>
+          </div>
+          <div style="width:80px;height:80px;border-radius:var(--radius-md);background:var(--gray-100);display:flex;align-items:center;justify-content:center;border:2px dashed var(--gray-300);cursor:pointer;flex-direction:column;gap:4px">
+            <i class="fas fa-plus" style="color:var(--gray-400);font-size:20px"></i>
+            <span style="font-size:10px;color:var(--gray-400);font-weight:600">Adicionar</span>
+          </div>
+        </div>
+
+        <div class="input-group" style="margin-bottom:16px">
+          <label>Nota do motorista</label>
+          <textarea class="input-field" rows="2" placeholder="Descreva brevemente o que aconteceu..." style="resize:none;font-family:var(--font-main)"></textarea>
+        </div>
+
+        <!-- Plano info box -->
+        <div style="background:var(--primary-50);border-radius:var(--radius-md);padding:14px;border:1px solid var(--primary-200)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <i class="fas fa-shield-alt" style="color:var(--primary)"></i>
+            <span style="font-weight:700;font-size:14px;color:var(--primary)">Seu plano: PRO</span>
+          </div>
+          <p style="font-size:12px;color:var(--gray-600);line-height:1.5">
+            Cobertura parcial para pane em rota: até R$ 500 por ocorrência (franquia R$ 80). 
+            <span style="color:var(--primary);font-weight:600;cursor:pointer" onclick="goTo('screen-planos')">Ver detalhes do plano →</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 12: PLANOS
+       ═══════════════════════════════════════ -->
+  <div class="screen" id="screen-planos" style="background:var(--bg-app)">
+    <div class="status-bar light">
+      <span>9:41</span>
+      <div class="status-bar-icons" style="color:var(--gray-600)">
+        <i class="fas fa-signal"></i>
+        <i class="fas fa-wifi"></i>
+        <i class="fas fa-battery-full"></i>
+      </div>
+    </div>
+    <div style="padding:8px 24px 0;display:flex;align-items:center;gap:12px">
+      <button style="border:none;background:none;font-size:18px;color:var(--gray-600);cursor:pointer" onclick="goTo('screen-home-motorista')">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <span style="font-weight:700;font-size:17px">Proteção CARGGO</span>
+    </div>
+
+    <div class="scroll-content" style="padding-top:16px">
+      <div style="padding:0 20px 20px;text-align:center">
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:6px">Viaje com tranquilidade</h2>
+        <p style="font-size:14px;color:var(--gray-500);line-height:1.5">Escolha o plano ideal para proteger seus fretes. Simule coberturas e reduza seus custos com imprevistos.</p>
+      </div>
+
+      <!-- BASIC -->
+      <div class="plan-card basic">
+        <span class="plan-badge">BASIC</span>
+        <div class="plan-price">Grátis</div>
+        <div class="plan-desc">Para quem está começando. Sem coberturas adicionais.</div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i> Acesso ao marketplace de fretes</li>
+          <li><i class="fas fa-check-circle"></i> Chat com embarcadores</li>
+          <li><i class="fas fa-check-circle"></i> Avaliações e reputação</li>
+          <li><i class="fas fa-times-circle" style="color:var(--gray-300)!important"></i> <span style="color:var(--gray-400)">Sem assistência mecânica</span></li>
+          <li><i class="fas fa-times-circle" style="color:var(--gray-300)!important"></i> <span style="color:var(--gray-400)">Sem cobertura para panes</span></li>
+        </ul>
+        <button class="btn btn-outline btn-block">Plano atual</button>
+      </div>
+
+      <!-- PRO -->
+      <div class="plan-card pro">
+        <span class="plan-popular">Popular</span>
+        <span class="plan-badge">PRO</span>
+        <div class="plan-price">R$ 89 <span>/mês</span></div>
+        <div class="plan-desc">Proteção parcial com assistência e franquia reduzida.</div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i> Tudo do BASIC</li>
+          <li><i class="fas fa-check-circle"></i> Assistência 24h (borracheiro + mecânico)</li>
+          <li><i class="fas fa-check-circle"></i> Cobertura pane em rota: até R$ 500</li>
+          <li><i class="fas fa-check-circle"></i> Franquia: R$ 80 por ocorrência</li>
+          <li><i class="fas fa-check-circle"></i> Prioridade no atendimento</li>
+        </ul>
+        <button class="btn btn-primary btn-block">Assinar PRO</button>
+      </div>
+
+      <!-- PLUS -->
+      <div class="plan-card plus">
+        <span class="plan-badge">PLUS</span>
+        <div class="plan-price">R$ 179 <span>/mês</span></div>
+        <div class="plan-desc">Cobertura máxima para motoristas profissionais.</div>
+        <ul class="plan-features">
+          <li><i class="fas fa-check-circle"></i> Tudo do PRO</li>
+          <li><i class="fas fa-check-circle"></i> Cobertura ampliada: até R$ 2.000</li>
+          <li><i class="fas fa-check-circle"></i> Franquia: R$ 0 (sem custo)</li>
+          <li><i class="fas fa-check-circle"></i> Guincho incluído (até 100 km)</li>
+          <li><i class="fas fa-check-circle"></i> Pagamento protegido (escrow)</li>
+          <li><i class="fas fa-check-circle"></i> Suporte dedicado via WhatsApp</li>
+        </ul>
+        <button class="btn btn-block" style="background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.3);font-weight:700;padding:14px 24px;border-radius:var(--radius-md);cursor:pointer;font-size:15px;font-family:var(--font-main)">
+          Assinar PLUS
+        </button>
+      </div>
+
+      <div style="padding:0 20px 20px">
+        <p style="font-size:11px;color:var(--gray-400);text-align:center;line-height:1.5">
+          *Simulação de produto. Valores e coberturas são ilustrativos para fins de protótipo. Não configura oferta de seguro.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /phone-frame -->
+
+<script>
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+
+let currentProfile = 'motorista';
+
+function goTo(screenId, profile) {
+  if (profile) currentProfile = profile;
+  
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(screenId);
+  if (target) {
+    target.classList.add('active');
+    // Reset scroll
+    const scroll = target.querySelector('.scroll-content');
+    if (scroll) scroll.scrollTop = 0;
+  }
+}
+
+function loginAction() {
+  if (currentProfile === 'embarcador') {
+    goTo('screen-home-embarcador');
+  } else {
+    goTo('screen-home-motorista');
+  }
+}
+
+function showOccStep2() {
+  document.getElementById('occ-step1').style.display = 'none';
+  document.getElementById('occ-step2').style.display = 'flex';
+}
+
+// Chip toggle
+document.querySelectorAll('.chips-row').forEach(row => {
+  row.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      row.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+});
+
+// Status toggle
+document.querySelectorAll('.status-toggle-item').forEach(item => {
+  item.addEventListener('click', () => {
+    item.parentElement.querySelectorAll('.status-toggle-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// Reset ocorrencia on navigate
+const origGoTo = goTo;
+goTo = function(screenId, profile) {
+  if (screenId === 'screen-ocorrencia') {
+    const s1 = document.getElementById('occ-step1');
+    const s2 = document.getElementById('occ-step2');
+    if (s1) s1.style.display = 'block';
+    if (s2) s2.style.display = 'none';
+  }
+  origGoTo(screenId, profile);
+};
+</script>
+
+</body>
+</html>
